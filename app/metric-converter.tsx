@@ -1,9 +1,16 @@
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useMemo, useState } from "react";
+import {
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
 
-type MetricUnit = 'mm' | 'cm' | 'm' | 'km' | 'inch' | 'foot';
+type MetricUnit = "mm" | "cm" | "m" | "km" | "inch" | "foot";
 
-const METRIC_UNITS: MetricUnit[] = ['mm', 'cm', 'm', 'km', 'inch', 'foot'];
+const METRIC_UNITS: MetricUnit[] = ["mm", "cm", "m", "km", "inch", "foot"];
 
 const TO_METER: Record<MetricUnit, number> = {
   mm: 0.001,
@@ -15,7 +22,7 @@ const TO_METER: Record<MetricUnit, number> = {
 };
 
 function formatNumber(value: number) {
-  return Number.isFinite(value) ? value.toFixed(6).replace(/\.?0+$/, '') : '0';
+  return Number.isFinite(value) ? value.toFixed(6).replace(/\.?0+$/, "") : "0";
 }
 
 function UnitSelector({
@@ -30,15 +37,22 @@ function UnitSelector({
   return (
     <View style={styles.selectorWrap}>
       <Text style={styles.label}>{label}</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.unitRow}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.unitRow}
+      >
         {METRIC_UNITS.map((unit) => {
           const active = selected === unit;
           return (
             <Pressable
               key={unit}
               onPress={() => onSelect(unit)}
-              style={[styles.unitButton, active && styles.unitButtonActive]}>
-              <Text style={[styles.unitText, active && styles.unitTextActive]}>{unit}</Text>
+              style={[styles.unitButton, active && styles.unitButtonActive]}
+            >
+              <Text style={[styles.unitText, active && styles.unitTextActive]}>
+                {unit}
+              </Text>
             </Pressable>
           );
         })}
@@ -48,14 +62,14 @@ function UnitSelector({
 }
 
 export default function MetricConverterScreen() {
-  const [value, setValue] = useState('1');
-  const [fromUnit, setFromUnit] = useState<MetricUnit>('m');
-  const [toUnit, setToUnit] = useState<MetricUnit>('cm');
+  const [value, setValue] = useState("1");
+  const [fromUnit, setFromUnit] = useState<MetricUnit>("m");
+  const [toUnit, setToUnit] = useState<MetricUnit>("cm");
 
   const result = useMemo(() => {
     const numericValue = Number.parseFloat(value);
     if (Number.isNaN(numericValue)) {
-      return 'Enter a valid number';
+      return "Enter a valid number";
     }
 
     const resultInMeters = numericValue * TO_METER[fromUnit];
@@ -66,7 +80,9 @@ export default function MetricConverterScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Metric Converter</Text>
-      <Text style={styles.subtitle}>Convert between mm, cm, m, km, inch, and foot.</Text>
+      <Text style={styles.subtitle}>
+        Convert between mm, cm, m, km, inch, and foot.
+      </Text>
 
       <Text style={styles.label}>Value</Text>
       <TextInput
@@ -84,7 +100,7 @@ export default function MetricConverterScreen() {
         <Text style={styles.resultLabel}>Result</Text>
         <Text style={styles.resultValue}>{result}</Text>
         <Text style={styles.resultMeta}>
-          {value || '0'} {fromUnit} = {result} {toUnit}
+          {value || "0"} {fromUnit} = {result} {toUnit}
         </Text>
       </View>
     </View>
@@ -96,32 +112,32 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     gap: 14,
-    backgroundColor: '#f8fafc',
+    backgroundColor: "#f8fafc",
   },
   title: {
     fontSize: 28,
-    fontWeight: '800',
-    color: '#0f172a',
+    fontWeight: "800",
+    color: "#0f172a",
   },
   subtitle: {
     fontSize: 15,
-    color: '#475569',
+    color: "#475569",
     marginBottom: 4,
   },
   label: {
     fontSize: 14,
-    fontWeight: '700',
-    color: '#334155',
+    fontWeight: "700",
+    color: "#334155",
   },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: "#cbd5e1",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 18,
-    backgroundColor: '#ffffff',
-    color: '#0f172a',
+    backgroundColor: "#ffffff",
+    color: "#0f172a",
   },
   selectorWrap: {
     gap: 8,
@@ -132,44 +148,44 @@ const styles = StyleSheet.create({
   },
   unitButton: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: "#cbd5e1",
     borderRadius: 999,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
   },
   unitButtonActive: {
-    borderColor: '#0f172a',
-    backgroundColor: '#0f172a',
+    borderColor: "#0f172a",
+    backgroundColor: "#0f172a",
   },
   unitText: {
-    color: '#334155',
-    fontWeight: '600',
+    color: "#334155",
+    fontWeight: "600",
   },
   unitTextActive: {
-    color: '#f8fafc',
+    color: "#f8fafc",
   },
   resultCard: {
     marginTop: 10,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: "#e2e8f0",
     borderRadius: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
     padding: 16,
     gap: 6,
   },
   resultLabel: {
     fontSize: 13,
-    fontWeight: '700',
-    color: '#64748b',
+    fontWeight: "700",
+    color: "#64748b",
   },
   resultValue: {
     fontSize: 30,
-    fontWeight: '800',
-    color: '#0f172a',
+    fontWeight: "800",
+    color: "#0f172a",
   },
   resultMeta: {
     fontSize: 14,
-    color: '#475569',
+    color: "#475569",
   },
 });

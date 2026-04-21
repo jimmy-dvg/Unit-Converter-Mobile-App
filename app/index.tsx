@@ -1,6 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -12,7 +12,10 @@ export default function HomeScreen() {
         Convert everyday measurements quickly with metric and temperature tools.
       </Text>
 
-      <Pressable style={styles.card} onPress={() => router.push('/metric-converter')}>
+      <Pressable
+        style={styles.card}
+        onPress={() => router.push("/metric-converter")}
+      >
         <View style={styles.iconWrap}>
           <Ionicons name="resize-outline" size={32} color="#0f172a" />
         </View>
@@ -22,7 +25,10 @@ export default function HomeScreen() {
         </View>
       </Pressable>
 
-      <Pressable style={styles.card} onPress={() => router.push('/temperature-converter')}>
+      <Pressable
+        style={styles.card}
+        onPress={() => router.push("/temperature-converter")}
+      >
         <View style={styles.iconWrap}>
           <Ionicons name="thermometer-outline" size={32} color="#0f172a" />
         </View>
@@ -40,26 +46,26 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     gap: 16,
-    backgroundColor: '#f8fafc',
+    backgroundColor: "#f8fafc",
   },
   title: {
     marginTop: 8,
     fontSize: 32,
-    fontWeight: '800',
-    color: '#0f172a',
+    fontWeight: "800",
+    color: "#0f172a",
   },
   subtitle: {
     fontSize: 16,
-    color: '#475569',
+    color: "#475569",
     marginBottom: 8,
   },
   card: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     borderRadius: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: "#e2e8f0",
     padding: 16,
     gap: 14,
   },
@@ -67,9 +73,9 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#e2e8f0',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#e2e8f0",
+    alignItems: "center",
+    justifyContent: "center",
   },
   cardContent: {
     flex: 1,
@@ -77,11 +83,11 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: '700',
-    color: '#0f172a',
+    fontWeight: "700",
+    color: "#0f172a",
   },
   cardText: {
     fontSize: 14,
-    color: '#64748b',
+    color: "#64748b",
   },
 });
